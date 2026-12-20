@@ -1,0 +1,33 @@
+# Dependabot version + security updates.
+# `cooldown` delays *version* updates so a freshly published (possibly
+# compromised) release is not pulled immediately. Security updates are NOT
+# subject to cooldown and land immediately.
+version: 2
+
+updates:
+  # --- Python backend (uv): pyproject.toml + uv.lock ---
+  - package-ecosystem: "uv"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+
+  # --- GitHub Actions: keeps the SHA-pinned actions current ---
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+
+  # --- pre-commit: keeps .pre-commit-config.yaml hook revs current ---
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
