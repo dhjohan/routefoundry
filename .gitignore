@@ -1,0 +1,88 @@
+# =============================================================================
+# RouteFoundry .gitignore  (PUBLIC repository — keep secrets & local state out)
+# =============================================================================
+
+# --- Secrets & local environment (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+*.secret
+credentials.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+sdist/
+wheels/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# NOTE: uv.lock IS committed on purpose (reproducible builds). Do not ignore it.
+
+# --- Test / type / lint caches ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+
+# --- Node / frontend ---
+node_modules/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Logs & local databases / volumes ---
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+pgdata/
+
+# --- Local agent / MCP / tool state (may contain tokens) ---
+# The canonical AGENTS.md is tracked; only local-only tool state is ignored.
+.claude/settings.local.json
+.claude/.credentials.json
+.mcp.json
+.mcp.json.local
+.cursor/mcp.json
+.codeium/
+.augment/
+.bolt/

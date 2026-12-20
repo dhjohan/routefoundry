@@ -1,0 +1,45 @@
+[project]
+name = "routefoundry-backend"
+version = "0.0.0"
+description = "RouteFoundry backend — CI toolchain bootstrap. Step 1 of the build plan adds the application dependencies."
+requires-python = ">=3.12"
+dependencies = []
+
+# NOTE (Phase 0 scope): application dependencies (fastapi, sqlalchemy,
+# networkx, rapidfuzz, httpx, structlog, pyjwt, python-dotenv) are intentionally
+# NOT declared yet. They land in Step 1. Only CI/tooling dev deps live here so
+# the hardened pipeline has a real, green vertical slice from the first PR.
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pip-audit>=2.7",
+    "pytest>=8.3",
+    "ruff==0.17.8", # pinned to match the ruff-pre-commit rev in .pre-commit-config.yaml
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+exclude = '(^|/)(\.venv|build|dist|__pycache__)(/|$)'
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

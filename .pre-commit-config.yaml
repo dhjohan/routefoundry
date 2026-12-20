@@ -1,0 +1,41 @@
+# Pre-commit hooks for RouteFoundry.
+#
+# One-time setup:
+#   uv tool install pre-commit   # or: pip install pre-commit
+#   pre-commit install
+# Run manually on everything:
+#   pre-commit run --all-files
+#
+# Every `rev` is pinned to a full commit SHA (supply-chain integrity).
+# Secret scanning here uses detect-secrets (self-contained); CI additionally
+# runs gitleaks for pattern-based coverage. Lockfiles and the baseline are
+# excluded from scanning (high-entropy hashes are false positives).
+
+repos:
+  # --- File hygiene ---
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # pragma: allowlist secret (v6.0.0)
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  # --- Python lint + format (ruff version matches backend/uv.lock) ---
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339  # pragma: allowlist secret (v0.17.8)
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # --- Secret scanning (audited baseline committed at repo root) ---
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: 01886c8a910c64595c47f186ca1ffc0b77fa5458  # pragma: allowlist secret (v1.5.0)
+    hooks:
+      - id: detect-secrets
+        args: ["--baseline", ".secrets.baseline"]
+        exclude: (\.lock|package-lock\.json|pnpm-lock\.yaml|\.secrets\.baseline)$

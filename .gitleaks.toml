@@ -1,0 +1,19 @@
+# Gitleaks configuration for RouteFoundry.
+#
+# Extends the default rule set (useDefault) and adds path allowlists for
+# generated files that legitimately contain cryptographic hashes or dependency
+# metadata. These are not secrets. Without this, gitleaks flags the
+# detect-secrets baseline's `hashed_secret` values and dependency lockfiles.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated files containing hashes / dependency metadata, not secrets"
+paths = [
+    '''\.secrets\.baseline''',
+    '''uv\.lock''',
+    '''package-lock\.json''',
+    '''pnpm-lock\.yaml''',
+    '''yarn\.lock''',
+]
